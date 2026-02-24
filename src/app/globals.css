@@ -1,0 +1,90 @@
+@import "tailwindcss";
+
+/* --- THEME COLORS --- */
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+
+  --font-sans: Arial, Helvetica, sans-serif;
+  --font-mono: Arial, Helvetica, sans-serif;
+
+  --color-blue-50: #ebffff;
+  --color-blue-100: #e0f5fa;
+  --color-blue-200: #b2e6f2;
+  --color-blue-300: #7fd5e9;
+  --color-blue-400: #3cb8d6;
+  --color-blue-500: #087590;
+  --color-blue-600: #066377;
+  --color-blue-700: #044d5f;
+  --color-blue-800: #116279;
+  --color-blue-900: #135166;
+  --color-blue-950: #053547;
+
+  --color-green-50: #e8f5f0;
+  --color-green-100: #c6e9db;
+  --color-green-200: #9bd9c2;
+  --color-green-300: #67c3a5;
+  --color-green-400: #36a384;
+  --color-green-500: #175f48;
+  --color-green-600: #12513e;
+  --color-green-700: #0d4233;
+  --color-green-800: #093528;
+  --color-green-900: #05281e;
+}
+
+/* --- DARK MODE (empty) --- */
+@media (prefers-color-scheme: dark) {}
+
+/* ===== GLOBAL FONT — ONLY ARIAL ===== */
+body, *, h1, h2, h3, h4, h5, h6, p, span, button, input, select, textarea {
+  font-family: Arial, Helvetica, sans-serif !important;
+}
+
+/* ---- SCROLLBAR SETTINGS ---- */
+
+/* 1. Global Scrollbar Styling (Dikhne wali) */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #206D69; /* Aapka theme green color */
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #175953;
+}
+
+/* 2. Specific Auth Scrollbar Class */
+.auth-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: #206D69 #f1f1f1;
+  overflow-y: auto !important;
+}
+
+.auth-scrollbar::-webkit-scrollbar {
+  display: block !important; /* Force display */
+  width: 6px;
+}
+
+.scroll-smooth {
+  scroll-behavior: smooth;
+}
+
+/* Datepicker disabled days */
+.custom-datepicker .react-datepicker__day--disabled,
+.disabled-day {
+  color: #b0b0b0 !important;
+  cursor: not-allowed !important;
+  opacity: 0.6;
+}
