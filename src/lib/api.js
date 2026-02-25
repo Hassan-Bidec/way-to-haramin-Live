@@ -57,7 +57,7 @@ export const loginCustomer = async (payload) => {
       payload
     );
 
-    return res.data; 
+    return res.data;
   } catch (error) {
     console.error("Login API Error:", error);
 
@@ -78,7 +78,7 @@ export const getPartnersWithPackages = async () => {
       `${process.env.NEXT_PUBLIC_API_BASE_URL}partners-with-packages`
     );
 
-    return res.data; 
+    return res.data;
   } catch (error) {
     console.error("API Error:", error);
 
@@ -408,7 +408,7 @@ export const getUserPackages = async (customer_id) => {
 // Cancel Package
 export const cancelPackage = async (payload) => {
   try {
-     const res = await api.post(
+    const res = await api.post(
       `${process.env.NEXT_PUBLIC_API_BASE_URL}customer/cancel-package`,
       payload // ✅ yahan payload bhej rahe hain
     );
@@ -429,9 +429,9 @@ export const cancelPackage = async (payload) => {
 
 export const vendorApi = async (payload) => {
   try {
-     const res = await api.post(
+    const res = await api.post(
       `${process.env.NEXT_PUBLIC_API_BASE_URL}store-partner`,
-      payload 
+      payload
     );
 
     return res.data;
@@ -464,6 +464,117 @@ export const verifyVendorOtp = async (payload) => {
       message:
         error?.response?.data?.message ||
         error?.response?.data?.errors ||
+        error?.message ||
+        "Something went wrong",
+      error: error?.response?.data || null
+    };
+  }
+};
+
+// Get Success Partners
+export const getSuccessPartners = async () => {
+  try {
+    const res = await api.get(
+      `${process.env.NEXT_PUBLIC_API_BASE_URL}success-partners`
+    );
+
+    return res.data;
+  } catch (error) {
+    console.error("Success Partners API Error:", error);
+
+    return {
+      success: false,
+      message:
+        error?.response?.data?.message ||
+        error?.message ||
+        "Something went wrong",
+      error: error?.response?.data || null
+    };
+  }
+};
+
+// Get News Feed
+export const getNewsFeed = async () => {
+  try {
+    const res = await api.get(
+      `${process.env.NEXT_PUBLIC_API_BASE_URL}news-feed`
+    );
+
+    return res.data;
+  } catch (error) {
+    console.error("News Feed API Error:", error);
+
+    return {
+      success: false,
+      message:
+        error?.response?.data?.message ||
+        error?.message ||
+        "Something went wrong",
+      error: error?.response?.data || null
+    };
+  }
+};
+
+// Get All Service Providers (Taxi Services)
+export const getAllServiceProviders = async () => {
+  try {
+    const res = await api.get(
+      `${process.env.NEXT_PUBLIC_API_BASE_URL}get-all-service-provider`
+    );
+
+    return res.data;
+  } catch (error) {
+    console.error("Service Providers API Error:", error);
+
+    return {
+      stauts: false, // Intentionally misspelled as per user instruction
+      message:
+        error?.response?.data?.message ||
+        error?.message ||
+        "Something went wrong",
+      error: error?.response?.data || null
+    };
+  }
+};
+
+// Get Routes and Pricing By Partner (Taxi Services)
+export const getRoutesPricingByPartner = async (id) => {
+  try {
+    const res = await api.get(
+      `${process.env.NEXT_PUBLIC_API_BASE_URL}routes-pricing/${id}`
+    );
+
+    return res.data;
+  } catch (error) {
+    console.error("Routes Pricing API Error:", error);
+
+    return {
+      status: false,
+      message:
+        error?.response?.data?.message ||
+        error?.message ||
+        "Something went wrong",
+      error: error?.response?.data || null
+    };
+  }
+};
+
+// Book Taxi Route (Taxi Services)
+export const bookTaxiRoute = async (payload) => {
+  try {
+    const res = await api.post(
+      `${process.env.NEXT_PUBLIC_API_BASE_URL}routes/book`,
+      payload
+    );
+
+    return res.data;
+  } catch (error) {
+    console.error("Book Taxi Route API Error:", error);
+
+    return {
+      status: false,
+      message:
+        error?.response?.data?.message ||
         error?.message ||
         "Something went wrong",
       error: error?.response?.data || null
